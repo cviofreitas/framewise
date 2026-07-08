@@ -22,7 +22,17 @@ pnpm-debug.log*
 .idea/
 .vscode/*
 !.vscode/extensions.json
+!.vscode/launch.json
 *.local
 
 # Test / coverage
 coverage/
+
+# Uploaded files
+uploads/
+
+# Assessment brief — local reference only, not part of the submission
+.assessment-brief.md
+
+# Personal end-to-end flow notes — reference only
+.walkthrough.md

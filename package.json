@@ -3,16 +3,37 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.30.0",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
-    "dev": "pnpm --parallel --filter \"@framewise/web\" --filter \"@framewise/server\" dev",
-    "build": "pnpm -r build",
-    "start": "pnpm --filter @framewise/server start",
-    "typecheck": "pnpm -r typecheck",
-    "clean": "pnpm -r exec rm -rf dist node_modules/.cache"
+    "dev": "concurrently -k -n web,api -c cyan,magenta \"vite\" \"tsx watch src/server/index.ts\"",
+    "dev:web": "vite",
+    "dev:api": "tsx watch src/server/index.ts",
+    "build": "pnpm run build:web && pnpm run build:api",
+    "build:web": "tsc --noEmit && vite build",
+    "build:api": "tsup",
+    "start": "node dist/server/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fastify/cors": "^11.0.0",
+    "@fastify/multipart": "^9.0.3",
+    "fastify": "^5.2.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.7.0",
+    "concurrently": "^9.1.0",
+    "pino-pretty": "^13.0.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vite": "^7.0.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": ["esbuild"]
