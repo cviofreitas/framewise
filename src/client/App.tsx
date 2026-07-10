@@ -38,15 +38,13 @@ export function App() {
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (status.kind === "uploading") return;
-    if (!file) {
-      setStatus({ kind: "error", message: "Please choose an MP3 file first." });
-      return;
-    }
     setStatus({ kind: "uploading" });
     setResponse(null);
     try {
+      // No client-side validation — send whatever is (or isn't) selected and
+      // let the API be the source of truth for errors.
       const body = new FormData();
-      body.append("file", file);
+      if (file) body.append("file", file);
       const res = await fetch("/file-upload", { method: "POST", body });
       const payload = (await res.json().catch(() => null)) as {
         frameCount?: number;
@@ -58,7 +56,7 @@ export function App() {
       }
       setStatus({
         kind: "success",
-        message: `${(payload?.frameCount ?? 0).toLocaleString()} frames found in "${file.name}".`,
+        message: `${(payload?.frameCount ?? 0).toLocaleString()} frames found in "${file?.name ?? "your file"}".`,
       });
       setFile(null);
     } catch (err) {
@@ -148,8 +146,7 @@ export function App() {
 
         <button
           type="submit"
-          className={`submit-btn${!file ? " is-dim" : ""}`}
-          aria-disabled={!file || status.kind === "uploading"}
+          className="submit-btn"
           aria-busy={status.kind === "uploading"}
         >
           {status.kind === "uploading" ? "Uploading…" : "Upload MP3"}

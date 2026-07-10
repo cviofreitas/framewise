@@ -189,11 +189,6 @@
   box-shadow: 0 16px 36px -10px rgba(124, 77, 255, 1);
 }
 
-/* Dimmed while no file is selected, but still hoverable (pointer cursor). */
-.submit-btn.is-dim {
-  opacity: 0.5;
-}
-
 .submit-btn[aria-busy="true"] {
   cursor: progress;
 }
